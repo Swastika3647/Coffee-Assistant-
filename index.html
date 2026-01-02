@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Coffee Assistant ☕</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <h1>Find Your Perfect Brew ☕</h1>
+
+  <div class="mood-buttons">
+    <button onclick="suggestCoffee('tired')">😴 Tired</button>
+    <button onclick="suggestCoffee('happy')">😊 Happy</button>
+    <button onclick="suggestCoffee('chill')">🧘 Chill</button>
+    <button onclick="suggestCoffee('stressed')">😤 Stressed</button>
+  </div>
+
+  <div class="result">
+    <h2 id="coffee-name">Your Coffee Will Appear Here</h2>
+
+    <div class="coffee-container">
+      <img id="coffee-image" src="" alt="" width="200">
+
+      <!-- Steam Animation -->
+      <div class="steam">
+        <span></span>
+        <span></span>
+        <span></span>
+      </div>
+    </div>
+
+    <p id="coffee-recipe"></p>
+  </div>
+
+  <div id="timer-section">
+    <button id="start-timer">Start Timer</button>
+    <p id="timer-display"></p>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
+

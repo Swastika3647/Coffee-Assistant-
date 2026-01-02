@@ -1,0 +1,114 @@
+/* ===========================
+   GLOBAL + EXISTING STYLES 
+   (unchanged)
+=========================== */
+body {
+  margin: 0;
+  padding: 0;
+  font-family: 'Segoe UI', sans-serif;
+  background-image: url('cafe.jpeg');
+  background-size: cover;
+  background-position: center;
+  background-attachment: fixed;
+  color: #000000;
+  text-align: center;
+}
+
+.mood-buttons button {
+  margin: 10px;
+  padding: 12px 20px;
+  font-size: 16px;
+  border: none;
+  background: #d7ccc8;
+  cursor: pointer;
+  border-radius: 10px;
+}
+
+.mood-buttons button:hover {
+  background: #c83905;
+  color: white;
+}
+
+.result {
+  display: none;
+  margin-top: 30px;
+  padding: 20px;
+  background: rgba(255, 243, 224, 0.95);
+  border-radius: 12px;
+  box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+}
+
+#coffee-recipe {
+  white-space: pre-line;
+  text-align: left;
+  margin-top: 10px;
+  font-size: 16px;
+}
+
+#start-timer {
+  margin-top: 15px;
+  padding: 12px 24px;
+  font-size: 18px;
+  font-weight: bold;
+  border: none;
+  background: #795548;
+  color: white;
+  cursor: pointer;
+  border-radius: 25px;
+  transition: transform 0.2s, background 0.2s;
+}
+
+#start-timer:hover {
+  background: #5d4037;
+  transform: scale(1.05);
+}
+
+
+/* ===========================
+   COFFEE CONTAINER + STEAM
+=========================== */
+
+.coffee-container {
+  position: relative;
+  display: inline-block;
+  margin-top: 15px;
+}
+
+.steam {
+  display: none; /* hidden until JS turns it on */
+  position: absolute;
+  top: -25px; /* move steam above the cup */
+  left: 50%;
+  transform: translateX(-50%);
+  height: 80px;
+  width: 120px;
+  pointer-events: none;
+}
+
+.steam span {
+  position: absolute;
+  bottom: 0;
+  width: 10px;
+  height: 28px;
+  background: rgba(255, 255, 255, 0.6);
+  border-radius: 50%;
+  filter: blur(6px);
+  animation: steamRise 3s infinite ease-in-out;
+  opacity: 0;
+}
+
+.steam span:nth-child(1) { left: 30%; animation-delay: 0s; }
+.steam span:nth-child(2) { left: 50%; animation-delay: 1s; }
+.steam span:nth-child(3) { left: 70%; animation-delay: 2s; }
+
+@keyframes steamRise {
+  0% {
+    transform: translateY(20px) scale(0.6);
+    opacity: 0;
+  }
+  40% { opacity: 0.8; }
+  100% {
+    transform: translateY(-40px) scale(1.4);
+    opacity: 0;
+  }
+}
